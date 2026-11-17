@@ -8,6 +8,9 @@ env:
       here=$(basename "$(git rev-parse --show-toplevel)")
       case "$here" in "$repo"|"$repo"-*) name="$here" ;; *) name="$repo-$here" ;; esac
       echo "$name" | tr '[:upper:].' '[:lower:]-'
+  # Tailnet IP with dashes, so the URL opens on the phone; localhost only on machines without tailscale
+  INSTANCE_DOMAIN:
+    sh: ip=$(tailscale ip -4 2>/dev/null | head -1); [ -n "$ip" ] && echo "$(echo "$ip" | tr . -).sslip.io" || echo localhost
 
 tasks:
   default:
@@ -38,7 +41,7 @@ tasks:
     desc: Mostra a URL desta instância
     silent: true
     cmds:
-      - echo "http://site.${COMPOSE_PROJECT_NAME}.localhost"
+      - echo "http://site.${COMPOSE_PROJECT_NAME}.${INSTANCE_DOMAIN}/"
 
   dev:logs:
     desc: Segue os logs do dev server

@@ -17,7 +17,7 @@ GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 ## Dev
 
 ```bash
-task dev:up     # http://site.alvarofpp-github-io.localhost (shared Traefik, no published ports)
+task dev:up     # prints http://site.<instance>.<tailnet-ip>.sslip.io/ (shared Traefik, no published ports; opens on the phone)
 task dev:down
 task build      # same static build the CI publishes, into dist/
 ```

@@ -1,5 +1,5 @@
 # Dev only. No published ports: the shared Traefik (`svc-traefik`) joins this
-# instance's network and routes http://site.<instance>.localhost. Run via `task`.
+# instance's network and routes http://site.<instance>.<tailnet-ip-with-dashes>.sslip.io. Run via `task`.
 name: ${COMPOSE_PROJECT_NAME:?empty — run through `task`, which derives it from the worktree}
 
 services:
