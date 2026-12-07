@@ -1,6 +1,6 @@
 // All user-facing copy lives here. A pt-BR file with the same keys comes later.
 export default {
-  siteTitle: "Álvaro Paiva | Software, Platform & AI Engineer",
+  siteTitle: "Álvaro Paiva | Software & Platform Engineer building with AI",
   siteDescription:
     "Senior engineer with 10+ years building backends, platforms and cloud infrastructure, now focused on AI-powered developer tooling.",
   nav: { work: "Work", experience: "Experience", education: "Education", projects: "Open source", contact: "Contact" },
