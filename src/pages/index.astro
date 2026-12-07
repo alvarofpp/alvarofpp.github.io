@@ -176,9 +176,9 @@ const caseStudyFor = (bullet: string) =>
       <div class="skills">
         {resume.skills.map((s) => (
           <div class="skill-row">
-            <p class="label">{s.level}</p>
+            <p class="label">{s.category}</p>
             <ul class="chips">
-              {s.items.replace(/\.$/, "").split(",").map((i) => <li>{i.trim()}</li>)}
+              {s.items.replace(/\.$/, "").split(/,(?![^(]*\))/).map((i) => <li>{i.trim()}</li>)}
             </ul>
           </div>
         ))}
